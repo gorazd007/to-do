@@ -125,7 +125,7 @@
 }
 
 /* Lift buttons and fields on hover so they feel raised. */
-button:not(.task-title):not(.composer-backdrop),
+button:not(.task-title):not(.composer-backdrop):not(.task-drag-handle),
 .task-form input,
 .task-edit-form input,
 .search-field input,
@@ -135,7 +135,7 @@ button:not(.task-title):not(.composer-backdrop),
     box-shadow 0.15s ease;
 }
 
-button:not(.task-title):not(.composer-backdrop):hover,
+button:not(.task-title):not(.composer-backdrop):not(.task-drag-handle):hover,
 .task-form input:hover,
 .task-edit-form input:hover,
 .search-field input:hover,
@@ -144,7 +144,7 @@ button:not(.task-title):not(.composer-backdrop):hover,
   box-shadow: var(--button-shadow);
 }
 
-button:not(.task-title):not(.composer-backdrop):active,
+button:not(.task-title):not(.composer-backdrop):not(.task-drag-handle):active,
 .task-form input:active,
 .task-edit-form input:active,
 .search-field input:active,
@@ -154,7 +154,7 @@ button:not(.task-title):not(.composer-backdrop):active,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button:not(.task-title):not(.composer-backdrop),
+  button:not(.task-title):not(.composer-backdrop):not(.task-drag-handle),
   .task-form input,
   .task-edit-form input,
   .search-field input,
@@ -296,9 +296,13 @@ button.primary-button,
   gap: 10px;
 }
 
+.task-list.is-dragging {
+  user-select: none;
+}
+
 .task-item {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: auto 1fr;
   gap: 10px;
   align-items: start;
   background: var(--bg-elevated);
@@ -306,6 +310,31 @@ button.primary-button,
   border-radius: var(--radius);
   padding: 12px;
   box-shadow: var(--shadow);
+}
+
+.task-item.is-editing {
+  grid-template-columns: 1fr;
+}
+
+.task-item.is-dragging {
+  opacity: 0.55;
+}
+
+
+.task-drag-handle {
+  min-height: var(--tap);
+  min-width: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  letter-spacing: -0.2em;
+}
+
+.task-drag-handle:active {
+  cursor: grabbing;
 }
 
 .task-item.is-done .task-title {
@@ -316,6 +345,11 @@ button.primary-button,
 .task-item.is-progress {
   border-color: var(--status-progress-border);
   box-shadow: inset 3px 0 0 var(--status-progress-border), var(--shadow);
+}
+
+.task-item.is-drop-target {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent), var(--shadow);
 }
 
 .status-select .rounded-select-button {
@@ -528,8 +562,12 @@ button.primary-button,
   }
 
   .task-item {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
+  }
+
+  .task-item.is-editing {
+    grid-template-columns: 1fr;
   }
 
   .task-actions {

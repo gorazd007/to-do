@@ -32,6 +32,7 @@ export const messages = {
   'task.status': 'Status',
   'task.edit': 'Edit ToDo',
   'task.delete': 'Delete ToDo',
+  'task.drag': 'Drag ToDo',
   'status.open': 'Open',
   'status.inProgress': 'In progress',
   'status.completed': 'Done',

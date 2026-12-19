@@ -9,6 +9,7 @@ import {
   filterTasks,
   isOverdue,
   parseTask,
+  moveTask,
   restoreTask,
   setTaskStatus,
   updateTask,
@@ -66,6 +67,24 @@ describe('deleteTask and restoreTask', () => {
     const restored = restoreTask(removed, tasks[1], 1)
     expect(restored.map((task) => task.id)).toEqual(['1', '2', '3'])
     expect(restoreTask(restored, tasks[1], 1)).toEqual(restored)
+  })
+})
+
+describe('moveTask', () => {
+  it('moves a task from the bottom to the first position', () => {
+    const tasks = [
+      makeTask({ id: '1', title: 'First' }),
+      makeTask({ id: '2', title: 'Second' }),
+      makeTask({ id: '3', title: 'Third' }),
+    ]
+
+    expect(moveTask(tasks, '3', '1').map((task) => task.id)).toEqual([
+      '3',
+      '1',
+      '2',
+    ])
+    expect(moveTask(tasks, '1', '1')).toBe(tasks)
+    expect(moveTask(tasks, 'missing', '1')).toBe(tasks)
   })
 })
 

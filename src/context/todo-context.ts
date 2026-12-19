@@ -24,6 +24,7 @@ export type TodoContextValue = {
   setTaskStatusById: (id: string, status: TaskStatus) => void
   updateTaskById: (id: string, patch: TaskPatch) => void
   deleteTaskById: (id: string) => void
+  reorderTasks: (draggedId: string, targetId: string) => void
   undoDelete: () => void
   dismissUndo: () => void
 }

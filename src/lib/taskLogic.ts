@@ -59,6 +59,28 @@ export function deleteTask(tasks: Task[], id: string): Task[] {
   return tasks.filter((task) => task.id !== id)
 }
 
+// Moves one task to the position of another task.
+export function moveTask(
+  tasks: Task[],
+  draggedId: string,
+  targetId: string,
+): Task[] {
+  if (draggedId === targetId) {
+    return tasks
+  }
+
+  const from = tasks.findIndex((task) => task.id === draggedId)
+  const to = tasks.findIndex((task) => task.id === targetId)
+  if (from === -1 || to === -1) {
+    return tasks
+  }
+
+  const next = [...tasks]
+  const [dragged] = next.splice(from, 1)
+  next.splice(to, 0, dragged)
+  return next
+}
+
 // Puts a deleted task back at its previous index.
 export function restoreTask(tasks: Task[], task: Task, index: number): Task[] {
   if (tasks.some((item) => item.id === task.id)) {

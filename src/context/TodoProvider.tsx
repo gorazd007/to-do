@@ -19,6 +19,7 @@ import {
   createTask,
   deleteTask,
   filterTasks,
+  moveTask,
   restoreTask,
   setTaskStatus,
   updateTask,
@@ -126,6 +127,10 @@ export function TodoProvider({ children }: TodoProviderProps) {
     [tasks],
   )
 
+  const reorderTasks = useCallback((draggedId: string, targetId: string) => {
+    setTasks((current) => moveTask(current, draggedId, targetId))
+  }, [])
+
   const undoDelete = useCallback(() => {
     if (!lastDeleted) {
       return
@@ -157,6 +162,7 @@ export function TodoProvider({ children }: TodoProviderProps) {
       setTaskStatusById,
       updateTaskById,
       deleteTaskById,
+      reorderTasks,
       undoDelete,
       dismissUndo,
     }),
@@ -174,6 +180,7 @@ export function TodoProvider({ children }: TodoProviderProps) {
       setTaskStatusById,
       updateTaskById,
       deleteTaskById,
+      reorderTasks,
       undoDelete,
       dismissUndo,
     ],

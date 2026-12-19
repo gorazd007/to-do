@@ -95,6 +95,26 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'User A task' })).not.toBeInTheDocument()
   })
 
+  it('shows a drag handle on each saved todo', () => {
+    localStorage.setItem(
+      TASKS_STORAGE_KEY,
+      JSON.stringify([
+        {
+          id: 'saved-1',
+          title: 'Buy stamps',
+          status: 'open',
+          list: 'personal',
+          dueDate: null,
+          createdAt: '2026-12-19T08:00:00.000Z',
+        },
+      ]),
+    )
+
+    render(<App />)
+
+    expect(screen.getAllByRole('button', { name: 'Drag ToDo' }).length).toBeGreaterThan(0)
+  })
+
   it('shows the GT-ToDo name', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'GT-ToDo' })).toBeInTheDocument()

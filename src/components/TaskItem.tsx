@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
 import { useTodos } from '../context/useTodos'
 import { formatDateKey, todayKey } from '../lib/dates'
 import {
@@ -16,6 +16,11 @@ import { RoundedSelect } from './RoundedSelect'
 
 type TaskItemProps = {
   task: Task
+  isDragging: boolean
+  isDropTarget: boolean
+  onDragHandlePointerDown: (event: PointerEvent<HTMLButtonElement>) => void
+  onDragHandlePointerMove: (event: PointerEvent<HTMLButtonElement>) => void
+  onDragHandlePointerUp: (event: PointerEvent<HTMLButtonElement>) => void
 }
 
 // Builds the due-date label for a task row.
@@ -32,15 +37,21 @@ function dueLabel(task: Task, today: string): string | null {
   return tf('task.dueOn', { date: formatDateKey(task.dueDate) })
 }
 
-// CSS class for the current task status.
-function statusClass(task: Task): string {
+// CSS class for the current task status and drag state.
+function statusClass(task: Task, isDragging: boolean, isDropTarget: boolean): string {
+  const classes = ['task-item']
   if (isCompleted(task)) {
-    return 'task-item is-done'
+    classes.push('is-done')
+  } else if (task.status === 'inProgress') {
+    classes.push('is-progress')
   }
-  if (task.status === 'inProgress') {
-    return 'task-item is-progress'
+  if (isDragging) {
+    classes.push('is-dragging')
   }
-  return 'task-item'
+  if (isDropTarget) {
+    classes.push('is-drop-target')
+  }
+  return classes.join(' ')
 }
 
 // Status choices for the task dropdowns.
@@ -52,7 +63,14 @@ function statusOptions() {
 }
 
 // Renders one task with status, edit, and delete actions.
-export function TaskItem({ task }: TaskItemProps) {
+export function TaskItem({
+  task,
+  isDragging,
+  isDropTarget,
+  onDragHandlePointerDown,
+  onDragHandlePointerMove,
+  onDragHandlePointerUp,
+}: TaskItemProps) {
   const { lists, setTaskStatusById, updateTaskById, deleteTaskById } = useTodos()
   const [isEditing, setIsEditing] = useState(false)
   const [title, setTitle] = useState(task.title)
@@ -98,7 +116,7 @@ export function TaskItem({ task }: TaskItemProps) {
 
   if (isEditing) {
     return (
-      <li className="task-item is-editing">
+      <li className="task-item is-editing" data-task-id={task.id}>
         <form className="task-edit-form" onSubmit={saveEdit} onKeyDown={handleEditKey}>
           <input
             value={title}
@@ -146,7 +164,18 @@ export function TaskItem({ task }: TaskItemProps) {
   }
 
   return (
-    <li className={statusClass(task)}>
+    <li className={statusClass(task, isDragging, isDropTarget)} data-task-id={task.id}>
+      <button
+        type="button"
+        className="task-drag-handle"
+        aria-label={t('task.drag')}
+        onPointerDown={onDragHandlePointerDown}
+        onPointerMove={onDragHandlePointerMove}
+        onPointerUp={onDragHandlePointerUp}
+        onPointerCancel={onDragHandlePointerUp}
+      >
+        <span aria-hidden="true">⋮⋮</span>
+      </button>
       <div className="task-body">
         <button type="button" className="task-title" onClick={startEdit}>
           {task.title}
