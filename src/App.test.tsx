@@ -18,7 +18,7 @@ describe('App', () => {
       screen.getByPlaceholderText('What needs to be done?'),
       'Call carpenter',
     )
-    await user.click(screen.getByRole('button', { name: 'Add task' }))
+    await user.click(screen.getByRole('button', { name: 'Add ToDo' }))
 
     expect(screen.getByRole('button', { name: 'Call carpenter' })).toBeInTheDocument()
     expect(localStorage.getItem(TASKS_STORAGE_KEY)).toContain('Call carpenter')

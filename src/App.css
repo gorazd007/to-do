@@ -56,7 +56,7 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg-elevated);
-  padding: 0 12px;
+  padding: 0 10px;
 }
 
 .rounded-select {
@@ -95,12 +95,12 @@
 
 .rounded-select-option {
   width: 100%;
-  min-height: 40px;
+  min-height: 32px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   text-align: left;
-  padding: 0 10px;
+  padding: 0 8px;
 }
 
 .rounded-select-option.is-selected,
@@ -121,7 +121,46 @@
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
-  padding: 0 14px;
+  padding: 0 10px;
+}
+
+/* Lift buttons and fields on hover so they feel raised. */
+button:not(.task-title):not(.composer-backdrop),
+.task-form input,
+.task-edit-form input,
+.search-field input,
+.new-list-form input {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button:not(.task-title):not(.composer-backdrop):hover,
+.task-form input:hover,
+.task-edit-form input:hover,
+.search-field input:hover,
+.new-list-form input:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--button-shadow);
+}
+
+button:not(.task-title):not(.composer-backdrop):active,
+.task-form input:active,
+.task-edit-form input:active,
+.search-field input:active,
+.new-list-form input:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(.task-title):not(.composer-backdrop),
+  .task-form input,
+  .task-edit-form input,
+  .search-field input,
+  .new-list-form input {
+    transition: none;
+  }
 }
 
 .theme-toggle {
@@ -338,7 +377,7 @@ button.primary-button,
   background: transparent;
   text-align: left;
   padding: 0;
-  font-size: 1.02rem;
+  font-size: 1.18rem;
   font-weight: 650;
 }
 
