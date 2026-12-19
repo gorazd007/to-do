@@ -1,8 +1,9 @@
 import { useTodos } from '../context/useTodos'
 import { t, tf } from '../i18n/t'
+import { LanguageToggle } from './LanguageToggle'
 import { ThemeToggle } from './ThemeToggle'
 
-// Top bar with title, search, open count, and theme switch.
+// Top bar with title, search, language switch, open count, and theme switch.
 export function AppHeader() {
   const { query, setQuery, openCount } = useTodos()
 
@@ -21,7 +22,10 @@ export function AppHeader() {
           placeholder={t('header.searchPlaceholder')}
         />
       </label>
-      <ThemeToggle />
+      <div className="header-actions">
+        <LanguageToggle />
+        <ThemeToggle />
+      </div>
     </header>
   )
 }

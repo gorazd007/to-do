@@ -2,12 +2,19 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
-import { TASKS_STORAGE_KEY, THEME_STORAGE_KEY } from './lib/storage'
+import { setLocale } from './i18n/t'
+import {
+  LANGUAGE_STORAGE_KEY,
+  TASKS_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+} from './lib/storage'
 
 describe('App', () => {
   beforeEach(() => {
     localStorage.clear()
+    setLocale('sl')
     document.documentElement.dataset.theme = 'light'
+    document.documentElement.lang = 'sl'
   })
 
   it('adds, marks in progress, completes, and persists a task', async () => {
@@ -15,25 +22,25 @@ describe('App', () => {
     render(<App />)
 
     await user.type(
-      screen.getByPlaceholderText('What needs to be done?'),
+      screen.getByPlaceholderText('Kaj je treba narediti?'),
       'Call carpenter',
     )
-    await user.click(screen.getByRole('button', { name: 'Add ToDo' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj ToDo' }))
 
     expect(screen.getByRole('button', { name: 'Call carpenter' })).toBeInTheDocument()
     expect(localStorage.getItem(TASKS_STORAGE_KEY)).toContain('Call carpenter')
 
-    await user.click(screen.getByRole('button', { name: 'Status' }))
-    await user.click(screen.getByRole('option', { name: 'In progress' }))
-    expect(screen.getByRole('button', { name: 'Status' })).toHaveTextContent('In progress')
-    await user.click(screen.getAllByRole('button', { name: 'In progress' })[0])
+    await user.click(screen.getByRole('button', { name: 'Stanje' }))
+    await user.click(screen.getByRole('option', { name: 'V teku' }))
+    expect(screen.getByRole('button', { name: 'Stanje' })).toHaveTextContent('V teku')
+    await user.click(screen.getAllByRole('button', { name: 'V teku' })[0])
     expect(screen.getByRole('button', { name: 'Call carpenter' })).toBeInTheDocument()
 
-    await user.click(screen.getAllByRole('button', { name: 'All' })[0])
-    await user.click(screen.getByRole('button', { name: 'Status' }))
-    await user.click(screen.getByRole('option', { name: 'Done' }))
-    expect(screen.getByRole('button', { name: 'Status' })).toHaveTextContent('Done')
-    await user.click(screen.getAllByRole('button', { name: 'Completed' })[0])
+    await user.click(screen.getAllByRole('button', { name: 'Vse' })[0])
+    await user.click(screen.getByRole('button', { name: 'Stanje' }))
+    await user.click(screen.getByRole('option', { name: 'Končano' }))
+    expect(screen.getByRole('button', { name: 'Stanje' })).toHaveTextContent('Končano')
+    await user.click(screen.getAllByRole('button', { name: 'Zaključeno' })[0])
     expect(screen.getByRole('button', { name: 'Call carpenter' })).toBeInTheDocument()
   })
 
@@ -112,7 +119,7 @@ describe('App', () => {
 
     render(<App />)
 
-    expect(screen.getAllByRole('button', { name: 'Drag ToDo' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: 'Povleci ToDo' }).length).toBeGreaterThan(0)
   })
 
   it('shows the GT-ToDo name', () => {
@@ -120,15 +127,43 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'GT-ToDo' })).toBeInTheDocument()
   })
 
+  it('starts in Slovenian and switches to English', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByPlaceholderText('Kaj je treba narediti?')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Slovenščina' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Angleščina' }))
+
+    expect(screen.getByPlaceholderText('What needs to be done?')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('loads a saved English language choice', () => {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, 'en')
+    render(<App />)
+
+    expect(screen.getByPlaceholderText('What needs to be done?')).toBeInTheDocument()
+  })
+
   it('switches and saves the theme', async () => {
     const user = userEvent.setup()
     render(<App />)
 
-    await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }))
+    await user.click(screen.getByRole('button', { name: 'Preklopi na temno temo' }))
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
 
-    await user.click(screen.getByRole('button', { name: 'Switch to light theme' }))
+    await user.click(screen.getByRole('button', { name: 'Preklopi na svetlo temo' }))
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 })

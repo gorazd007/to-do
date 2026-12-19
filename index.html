@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="sl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,8 +19,11 @@
               : 'light'
         document.documentElement.dataset.theme = theme
         document.documentElement.style.colorScheme = theme
+        var storedLanguage = localStorage.getItem('todo.language')
+        document.documentElement.lang = storedLanguage === 'en' ? 'en' : 'sl'
       } catch (error) {
         document.documentElement.dataset.theme = 'light'
+        document.documentElement.lang = 'sl'
       }
     </script>
   </head>

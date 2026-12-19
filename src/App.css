@@ -23,7 +23,7 @@
     grid-row: 1;
   }
 
-  .theme-toggle {
+  .header-actions {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
@@ -163,11 +163,44 @@ button:not(.task-title):not(.composer-backdrop):not(.task-drag-handle):active,
   }
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   width: auto;
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.language-toggle button {
+  min-width: 36px;
+  min-height: calc(var(--tap) - 6px);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  padding: 0 8px;
+  font-weight: 650;
+}
+
+.language-toggle button.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .primary-button,
@@ -518,7 +551,7 @@ button.primary-button,
   }
 
   .app-brand,
-  .theme-toggle,
+  .header-actions,
   .search-field {
     grid-column: auto;
     grid-row: auto;

@@ -9,6 +9,8 @@ export type TaskStatus = 'open' | 'inProgress' | 'completed'
 
 export type ThemeName = 'light' | 'dark'
 
+export type LanguageName = 'sl' | 'en'
+
 export type Task = {
   id: string
   title: string

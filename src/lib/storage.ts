@@ -1,9 +1,10 @@
-import type { Task, ThemeName } from '../types/task'
+import type { LanguageName, Task, ThemeName } from '../types/task'
 import { parseTask } from './taskLogic'
 
 export const TASKS_STORAGE_KEY = 'todo.tasks'
 export const LISTS_STORAGE_KEY = 'todo.lists'
 export const THEME_STORAGE_KEY = 'todo.theme'
+export const LANGUAGE_STORAGE_KEY = 'todo.language'
 
 // Reads JSON from localStorage and returns null on missing or invalid data.
 function readJson(key: string): unknown {
@@ -74,4 +75,25 @@ export function resolveTheme(saved: ThemeName | null, prefersDark: boolean): The
     return saved
   }
   return prefersDark ? 'dark' : 'light'
+}
+
+// True when a value is a supported UI language.
+export function isLanguageName(value: unknown): value is LanguageName {
+  return value === 'sl' || value === 'en'
+}
+
+// Loads a saved language, or null when none is stored.
+export function loadLanguage(): LanguageName | null {
+  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+  return isLanguageName(stored) ? stored : null
+}
+
+// Saves the selected language.
+export function saveLanguage(language: LanguageName): void {
+  localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+}
+
+// Uses the saved language, otherwise Slovenian.
+export function resolveLanguage(saved: LanguageName | null): LanguageName {
+  return saved ?? 'sl'
 }

@@ -6,13 +6,17 @@ import { NewListForm } from './components/NewListForm'
 import { TaskForm } from './components/TaskForm'
 import { TaskList } from './components/TaskList'
 import { UndoBar } from './components/UndoBar'
+import { LanguageProvider } from './context/LanguageProvider'
 import { ThemeProvider } from './context/ThemeProvider'
 import { TodoProvider } from './context/TodoProvider'
+import { useLanguage } from './context/useLanguage'
 import { t } from './i18n/t'
 
 // Main layout: desktop sidebar plus a phone-friendly composer.
 function AppShell() {
   const [composerOpen, setComposerOpen] = useState(false)
+  // Re-render translated labels when the language changes.
+  useLanguage()
 
   return (
     <div className="app">
@@ -68,13 +72,15 @@ function AppShell() {
   )
 }
 
-// Wraps the app in theme and to-do stores.
+// Wraps the app in language, theme, and to-do stores.
 export default function App() {
   return (
-    <ThemeProvider>
-      <TodoProvider>
-        <AppShell />
-      </TodoProvider>
-    </ThemeProvider>
+    <LanguageProvider>
+      <ThemeProvider>
+        <TodoProvider>
+          <AppShell />
+        </TodoProvider>
+      </ThemeProvider>
+    </LanguageProvider>
   )
 }

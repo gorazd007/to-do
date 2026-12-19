@@ -9,6 +9,7 @@ A responsive to-do list for phone and computer.
 - Lists, due dates, search, and today / in progress / overdue / completed views
 - Tasks saved in the browser with `localStorage`
 - Light and dark theme switch
+- Language switch between Slovenian and English, with Slovenian as the default
 - Layout that uses a sidebar on desktop and chips plus a bottom add button on a phone
 
 ## Run
