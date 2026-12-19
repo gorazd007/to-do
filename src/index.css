@@ -1,0 +1,111 @@
+:root,
+[data-theme='light'] {
+  --bg: #f3efe6;
+  --bg-elevated: #fffdf8;
+  --bg-muted: #e8e1d4;
+  --text: #1d1914;
+  --text-muted: #6d655b;
+  --border: #d9d0c1;
+  --accent: #2c6b4f;
+  --accent-text: #f7fff9;
+  --accent-soft: rgba(44, 107, 79, 0.12);
+  --danger: #b42318;
+  --danger-soft: rgba(180, 35, 24, 0.1);
+  --status-open-bg: #cfe0fb;
+  --status-open-text: #1a4480;
+  --status-open-border: #7aa4e0;
+  --status-progress-bg: #ffe58a;
+  --status-progress-text: #5c4300;
+  --status-progress-border: #e0c14a;
+  --status-done-bg: #c7ebd4;
+  --status-done-text: #1b5c38;
+  --status-done-border: #6fbf8c;
+  --shadow: 0 16px 40px rgba(40, 32, 20, 0.12);
+  --overlay: rgba(29, 25, 20, 0.4);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #121411;
+  --bg-elevated: #1b1e19;
+  --bg-muted: #262b24;
+  --text: #f4efe6;
+  --text-muted: #b0a89c;
+  --border: #343a32;
+  --accent: #86c7a3;
+  --accent-text: #102016;
+  --accent-soft: rgba(134, 199, 163, 0.16);
+  --danger: #f97066;
+  --danger-soft: rgba(249, 112, 102, 0.14);
+  --status-open-bg: #1e3f6d;
+  --status-open-text: #d6e6ff;
+  --status-open-border: #4d7eb8;
+  --status-progress-bg: #6a5410;
+  --status-progress-text: #ffe9a3;
+  --status-progress-border: #c4a43a;
+  --status-done-bg: #1d4a34;
+  --status-done-text: #c9f0d6;
+  --status-done-border: #4f9a6e;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --overlay: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+:root {
+  --sans: "Segoe UI", "Avenir Next", system-ui, sans-serif;
+  --radius: 16px;
+  --tap: 44px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
