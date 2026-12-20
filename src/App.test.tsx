@@ -120,6 +120,40 @@ describe('App', () => {
     render(<App />)
 
     expect(screen.getAllByRole('button', { name: 'Povleci ToDo' }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('listitem')).toHaveClass('is-open')
+  })
+
+  it('marks in-progress and done cards with status classes', () => {
+    localStorage.setItem(
+      TASKS_STORAGE_KEY,
+      JSON.stringify([
+        {
+          id: 'progress-1',
+          title: 'Call carpenter',
+          status: 'inProgress',
+          list: 'work',
+          dueDate: null,
+          createdAt: '2026-12-19T08:00:00.000Z',
+        },
+        {
+          id: 'done-1',
+          title: 'Buy stamps',
+          status: 'completed',
+          list: 'personal',
+          dueDate: null,
+          createdAt: '2026-12-19T08:05:00.000Z',
+        },
+      ]),
+    )
+
+    render(<App />)
+
+    expect(screen.getByRole('button', { name: 'Call carpenter' }).closest('li')).toHaveClass(
+      'is-progress',
+    )
+    expect(screen.getByRole('button', { name: 'Buy stamps' }).closest('li')).toHaveClass(
+      'is-done',
+    )
   })
 
   it('shows the GT-ToDo name', () => {

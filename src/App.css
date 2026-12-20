@@ -381,9 +381,20 @@ button.primary-button,
   color: var(--text-muted);
 }
 
+/* Color the card edge and left bar to match open, in progress, and done. */
+.task-item.is-open {
+  border-color: var(--status-open-border);
+  box-shadow: inset 3px 0 0 var(--status-open-border), var(--shadow);
+}
+
 .task-item.is-progress {
   border-color: var(--status-progress-border);
   box-shadow: inset 3px 0 0 var(--status-progress-border), var(--shadow);
+}
+
+.task-item.is-done {
+  border-color: var(--status-done-border);
+  box-shadow: inset 3px 0 0 var(--status-done-border), var(--shadow);
 }
 
 .task-item.is-drop-target {

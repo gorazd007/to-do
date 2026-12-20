@@ -44,6 +44,8 @@ function statusClass(task: Task, isDragging: boolean, isDropTarget: boolean): st
     classes.push('is-done')
   } else if (task.status === 'inProgress') {
     classes.push('is-progress')
+  } else {
+    classes.push('is-open')
   }
   if (isDragging) {
     classes.push('is-dragging')
