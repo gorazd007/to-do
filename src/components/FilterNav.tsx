@@ -1,7 +1,8 @@
 import { useTodos } from '../context/useTodos'
 import { displayListName } from '../i18n/lists'
-import { t } from '../i18n/t'
+import { t, tf } from '../i18n/t'
 import type { MessageKey } from '../i18n/messages'
+import { isDefaultList } from '../lib/taskLogic'
 import type { StatusFilter } from '../types/task'
 
 const STATUS_FILTERS: { id: StatusFilter; label: MessageKey }[] = [
@@ -18,8 +19,14 @@ type FilterNavProps = {
 
 // Shows view and list filters as a sidebar on desktop or chips on a phone.
 export function FilterNav({ variant }: FilterNavProps) {
-  const { statusFilter, listFilter, lists, setStatusFilter, setListFilter } =
-    useTodos()
+  const {
+    statusFilter,
+    listFilter,
+    lists,
+    setStatusFilter,
+    setListFilter,
+    deleteList,
+  } = useTodos()
 
   return (
     <nav className={`filter-nav filter-nav-${variant}`} aria-label={t('nav.views')}>
@@ -52,15 +59,26 @@ export function FilterNav({ variant }: FilterNavProps) {
             {t('list.all')}
           </button>
           {lists.map((list) => (
-            <button
-              key={list}
-              type="button"
-              className={listFilter === list ? 'chip is-active' : 'chip'}
-              aria-pressed={listFilter === list}
-              onClick={() => setListFilter(list)}
-            >
-              {displayListName(list)}
-            </button>
+            <div className="list-chip" key={list}>
+              <button
+                type="button"
+                className={listFilter === list ? 'chip is-active' : 'chip'}
+                aria-pressed={listFilter === list}
+                onClick={() => setListFilter(list)}
+              >
+                {displayListName(list)}
+              </button>
+              {isDefaultList(list) ? null : (
+                <button
+                  type="button"
+                  className="list-delete"
+                  aria-label={tf('list.delete', { name: displayListName(list) })}
+                  onClick={() => deleteList(list)}
+                >
+                  ×
+                </button>
+              )}
+            </div>
           ))}
         </div>
       </div>

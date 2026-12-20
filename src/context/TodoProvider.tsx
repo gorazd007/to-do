@@ -15,6 +15,9 @@ import {
 import {
   addListName,
   collectLists,
+  isDefaultList,
+  reassignList,
+  removeListName,
   countOpenTasks,
   createTask,
   deleteTask,
@@ -101,6 +104,16 @@ export function TodoProvider({ children }: TodoProviderProps) {
     setListFilter(trimmed)
   }, [])
 
+  // Deletes a custom list and moves any remaining tasks to Personal.
+  const deleteList = useCallback((name: string) => {
+    if (isDefaultList(name)) {
+      return
+    }
+    setCustomLists((current) => removeListName(current, name))
+    setTasks((current) => reassignList(current, name, 'personal'))
+    setListFilter((current) => (current === name ? 'all' : current))
+  }, [])
+
   const setTaskStatusById = useCallback((id: string, status: TaskStatus) => {
     setTasks((current) => setTaskStatus(current, id, status))
   }, [])
@@ -159,6 +172,7 @@ export function TodoProvider({ children }: TodoProviderProps) {
       setQuery,
       addTask,
       addList,
+      deleteList,
       setTaskStatusById,
       updateTaskById,
       deleteTaskById,
@@ -177,6 +191,7 @@ export function TodoProvider({ children }: TodoProviderProps) {
       lastDeleted,
       addTask,
       addList,
+      deleteList,
       setTaskStatusById,
       updateTaskById,
       deleteTaskById,

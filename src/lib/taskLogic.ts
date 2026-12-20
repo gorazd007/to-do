@@ -173,6 +173,11 @@ export function collectLists(tasks: Task[], extraLists: string[] = []): string[]
   return [...DEFAULT_LISTS, ...custom]
 }
 
+// True when a list is one of the built-in names.
+export function isDefaultList(name: string): boolean {
+  return DEFAULT_LIST_SET.has(normalizeListName(name))
+}
+
 // Adds a custom list name when it is not already present.
 export function addListName(lists: string[], name: string): string[] {
   const normalized = normalizeListName(name)
@@ -180,6 +185,22 @@ export function addListName(lists: string[], name: string): string[] {
     return lists
   }
   return [...lists, normalized]
+}
+
+// Removes a custom list name. Built-in lists stay in place.
+export function removeListName(lists: string[], name: string): string[] {
+  const normalized = normalizeListName(name)
+  if (isDefaultList(normalized)) {
+    return lists
+  }
+  return lists.filter((list) => list !== normalized)
+}
+
+// Moves every task from one list onto another list.
+export function reassignList(tasks: Task[], fromList: string, toList: string): Task[] {
+  const from = normalizeListName(fromList)
+  const to = normalizeListName(toList)
+  return tasks.map((task) => (task.list === from ? { ...task, list: to } : task))
 }
 
 // Counts unfinished tasks in the current list scope.

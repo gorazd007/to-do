@@ -21,6 +21,7 @@ export type TodoContextValue = {
   setQuery: (query: string) => void
   addTask: (draft: TaskDraft) => void
   addList: (name: string) => void
+  deleteList: (name: string) => void
   setTaskStatusById: (id: string, status: TaskStatus) => void
   updateTaskById: (id: string, patch: TaskPatch) => void
   deleteTaskById: (id: string) => void

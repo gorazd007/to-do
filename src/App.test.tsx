@@ -156,6 +156,26 @@ describe('App', () => {
     )
   })
 
+  it('deletes a custom list and keeps its tasks', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const listInputs = screen.getAllByPlaceholderText('Ime seznama')
+    await user.type(listInputs[0], 'Vrt')
+    await user.click(screen.getAllByRole('button', { name: 'Dodaj seznam' })[0])
+    expect(screen.getAllByRole('button', { name: 'Vrt' }).length).toBeGreaterThan(0)
+
+    await user.type(screen.getByPlaceholderText('Kaj je treba narediti?'), 'Zalij rože')
+    await user.click(screen.getByRole('button', { name: 'Dodaj ToDo' }))
+    expect(screen.getByRole('button', { name: 'Zalij rože' })).toBeInTheDocument()
+
+    await user.click(screen.getAllByRole('button', { name: 'Izbriši seznam Vrt' })[0])
+
+    expect(screen.queryByRole('button', { name: 'Vrt' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Zalij rože' })).toBeInTheDocument()
+    expect(screen.getAllByText('Osebno').length).toBeGreaterThan(0)
+  })
+
   it('shows the GT-ToDo name', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'GT-ToDo' })).toBeInTheDocument()

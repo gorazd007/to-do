@@ -4,6 +4,9 @@ import {
   addListName,
   collectLists,
   countOpenTasks,
+  isDefaultList,
+  reassignList,
+  removeListName,
   createTask,
   deleteTask,
   filterTasks,
@@ -211,6 +214,22 @@ describe('lists helpers', () => {
     expect(addListName(['garden'], 'home')).toEqual(['garden', 'home'])
     expect(countOpenTasks(tasks, 'all')).toBe(2)
     expect(countOpenTasks(tasks, 'work')).toBe(1)
+  })
+
+  it('removes a custom list and moves its tasks to personal', () => {
+    expect(isDefaultList('work')).toBe(true)
+    expect(isDefaultList('garden')).toBe(false)
+    expect(removeListName(['garden', 'home'], 'garden')).toEqual(['home'])
+    expect(removeListName(['garden'], 'work')).toEqual(['garden'])
+
+    const tasks = [
+      makeTask({ list: 'garden' }),
+      makeTask({ id: '2', list: 'work' }),
+    ]
+    expect(reassignList(tasks, 'garden', 'personal').map((task) => task.list)).toEqual([
+      'personal',
+      'work',
+    ])
   })
 })
 

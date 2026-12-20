@@ -284,6 +284,33 @@ button.primary-button,
   font-weight: 650;
 }
 
+.list-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.filter-nav-sidebar .list-chip {
+  width: 100%;
+}
+
+.filter-nav-sidebar .list-chip .chip {
+  flex: 1;
+}
+
+.list-delete {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 0 8px;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
 .filter-heading {
   margin: 0 0 8px;
   color: var(--text-muted);
