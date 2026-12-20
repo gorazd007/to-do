@@ -1,4 +1,13 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react'
+import { menuPlacement, type MenuPlacement } from '../lib/dropdownPlacement'
 
 export type RoundedSelectOption = {
   value: string
@@ -14,6 +23,18 @@ type RoundedSelectProps = {
   className?: string
 }
 
+// Reads the visible screen area, including a mobile keyboard if it is open.
+function viewportBox(): { top: number; bottom: number } {
+  const viewport = window.visualViewport
+  if (!viewport) {
+    return { top: 0, bottom: window.innerHeight }
+  }
+  return {
+    top: viewport.offsetTop,
+    bottom: viewport.offsetTop + viewport.height,
+  }
+}
+
 // Custom dropdown with rounded closed control and rounded open menu.
 export function RoundedSelect({
   id,
@@ -27,6 +48,10 @@ export function RoundedSelect({
   const selectId = id ?? generatedId
   const rootRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const [placement, setPlacement] = useState<MenuPlacement>({
+    dropUp: false,
+    maxHeight: 240,
+  })
   const selected = options.find((option) => option.value === value) ?? options[0]
 
   useEffect(() => {
@@ -44,6 +69,45 @@ export function RoundedSelect({
     return () => document.removeEventListener('mousedown', handlePointerDown)
   }, [open])
 
+  useLayoutEffect(() => {
+    if (!open) {
+      return
+    }
+
+    function updatePlacement() {
+      const root = rootRef.current
+      const button = root?.querySelector('.rounded-select-button')
+      const menu = root?.querySelector('.rounded-select-menu')
+      if (!(button instanceof HTMLElement) || !(menu instanceof HTMLElement)) {
+        return
+      }
+
+      const rect = button.getBoundingClientRect()
+      const viewport = viewportBox()
+      setPlacement(
+        menuPlacement({
+          buttonTop: rect.top,
+          buttonBottom: rect.bottom,
+          menuHeight: menu.scrollHeight,
+          viewportTop: viewport.top,
+          viewportBottom: viewport.bottom,
+        }),
+      )
+    }
+
+    updatePlacement()
+    window.addEventListener('resize', updatePlacement)
+    window.addEventListener('scroll', updatePlacement, true)
+    window.visualViewport?.addEventListener('resize', updatePlacement)
+    window.visualViewport?.addEventListener('scroll', updatePlacement)
+    return () => {
+      window.removeEventListener('resize', updatePlacement)
+      window.removeEventListener('scroll', updatePlacement, true)
+      window.visualViewport?.removeEventListener('resize', updatePlacement)
+      window.visualViewport?.removeEventListener('scroll', updatePlacement)
+    }
+  }, [open, options.length])
+
   function choose(nextValue: string) {
     onChange(nextValue)
     setOpen(false)
@@ -58,6 +122,8 @@ export function RoundedSelect({
       setOpen(true)
     }
   }
+
+  const menuStyle: CSSProperties = { maxHeight: placement.maxHeight }
 
   return (
     <div className={`rounded-select ${className}`.trim()} ref={rootRef}>
@@ -78,10 +144,15 @@ export function RoundedSelect({
       </button>
       {open ? (
         <ul
-          className="rounded-select-menu"
+          className={
+            placement.dropUp
+              ? 'rounded-select-menu is-up'
+              : 'rounded-select-menu'
+          }
           role="listbox"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabel ? undefined : selectId}
+          style={menuStyle}
         >
           {options.map((option) => (
             <li key={option.value} role="presentation">

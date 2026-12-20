@@ -87,10 +87,16 @@
   margin: 0;
   padding: 6px;
   list-style: none;
+  overflow-y: auto;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow);
+}
+
+.rounded-select-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
 }
 
 .rounded-select-option {
@@ -515,6 +521,8 @@ button.primary-button,
 
 .composer-panel {
   position: relative;
+  z-index: 1;
+  overflow: visible;
   background: var(--bg-elevated);
   border-radius: 20px 20px 0 0;
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
